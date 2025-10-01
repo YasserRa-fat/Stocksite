@@ -1,0 +1,29 @@
+| Company           | Ticker  |
+| ----------------- | ------- |
+| Microsoft         | `MSFT`  |
+| Alphabet (Google) | `GOOGL` |
+| Amazon            | `AMZN`  |
+| Meta (Facebook)   | `META`  |
+| NVIDIA            | `NVDA`  |
+| Intel             | `INTC`  |
+| Company         | Ticker |
+| --------------- | ------ |
+| JPMorgan Chase  | `JPM`  |
+| Bank of America | `BAC`  |
+| Goldman Sachs   | `GS`   |
+| Citigroup       | `C`    |
+| Wells Fargo     | `WFC`  |
+| Company         | Ticker |
+| --------------- | ------ |
+| JPMorgan Chase  | `JPM`  |
+| Bank of America | `BAC`  |
+| Goldman Sachs   | `GS`   |
+| Citigroup       | `C`    |
+| Wells Fargo     | `WFC`  |
+| Company        | Ticker |
+| -------------- | ------ |
+| Tesla          | `TSLA` |
+| Ford           | `F`    |
+| General Motors | `GM`   |
+| Toyota         | `TM`   |
+| Honda          | `HMC`  |

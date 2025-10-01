@@ -1,0 +1,8 @@
+/* stocks/static/stocks/style.css */
+body {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card h2 {
+    font-size: 1.8rem;
+}

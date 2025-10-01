@@ -1,0 +1,79 @@
+<!-- stocks/templates/stocks/index.html -->
+ {% load static %}
+ {% load humanize %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stock Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+    }
+    input, button {
+      padding: 5px;
+      font-size: 16px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #eee;
+    }
+    .buy { color: green; font-weight: bold; }
+    .sell { color: red; font-weight: bold; }
+    .hold { color: orange; font-weight: bold; }
+  </style>
+</head>
+<body>
+<h1>Stock Dashboard</h1>
+<form method="get">
+  <input type="text" name="ticker" value="{{ ticker }}" placeholder="Enter Ticker (e.g. AAPL)">
+  <button type="submit">Search</button>
+</form>
+{% if error %}
+  <p style="color: red;">{{ error }}</p>
+{% else %}
+  <h2>Recommendation:
+    {% if recommendation == 'BUY' %}
+      <span class="buy">BUY</span>
+    {% elif recommendation == 'SELL' %}
+      <span class="sell">SELL</span>
+    {% else %}
+      <span class="hold">HOLD</span>
+    {% endif %}
+  </h2>
+  <div>{{ chart|safe }}</div>
+    <h2>Last {{ days }} Days:</h2>
+  <h2>Last 5 Days:</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th><th>SMA_5</th><th>Volume Spike?</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in data %}
+        <tr>
+          <td>{{ row.Date|date:"Y-m-d" }}</td>
+          <td>{{ row.Open|floatformat:2 }}</td>
+          <td>{{ row.High|floatformat:2 }}</td>
+          <td>{{ row.Low|floatformat:2 }}</td>
+          <td>{{ row.Close|floatformat:2 }}</td>
+          <td>{{ row.Volume|intcomma }}</td>
+          <td>{{ row.SMA_5|floatformat:2 }}</td>
+          <td>{% if row.VolumeSpike %}✅{% else %}❌{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+</body>
+</html>
